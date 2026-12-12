@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'ai.younis.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'ai.younis.offline'
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName '3.0.0'
+    }
+    // التوقيع: مفتاح خاص بك يُنشأ بالأمر الموجود في دليل البناء. لا نضع مفتاحًا داخل المشروع.
+    signingConfigs {
+        release {
+            def ks = System.getenv('YOUNIS_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('YOUNIS_KS_PASS')
+                keyAlias 'younis'
+                keyPassword System.getenv('YOUNIS_KS_PASS')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('YOUNIS_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
