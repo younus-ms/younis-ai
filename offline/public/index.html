@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- =====================================================================
+     ملف: public/index.html
+     الصفحة الوحيدة في الموقع. كل الشاشات تُرسم بـ JavaScript داخل <div id="root">.
+     لا يوجد أي سكربت خارجي: كل شيء يُحمَّل من هذا الخادم المحلي فقط.
+     ===================================================================== -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'; object-src 'none'; connect-src https: http:; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>يونس AI</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="theme-color" content="#3B82C4">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="root"><div class="yn-loading">جارٍ التحميل...</div></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
