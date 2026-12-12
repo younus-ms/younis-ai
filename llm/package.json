@@ -1,0 +1,9 @@
+{
+  "name": "younis-ai-llm",
+  "version": "2.0.0",
+  "description": "يونس AI: نسخة محلية كاملة (بوتات + سجل حالات + لوحة تدريب)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": { "start": "node server/server.js", "test": "node tests/smoke.mjs && node tests/llm.mjs", "test:llm": "node tests/llm.mjs" }
+}
