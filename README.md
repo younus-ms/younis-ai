@@ -50,7 +50,7 @@ PORT=3001 node server/server.js
 
 ### الملفات الجاهزة على Drive
 
-https://drive.google.com/drive/folders/1QHgcjqXiT-oX1EaI0jGibowozLniZRCT
+Packaged builds and binaries are available from the project owner.
 
 - `younis-ai-llm.zip` نسخة السيرفر مع النموذج المحلي
 - `younis-ai-mobile.zip` نسخة الموبايل
@@ -105,7 +105,7 @@ Not tested:
 
 ### Files on Drive
 
-https://drive.google.com/drive/folders/1QHgcjqXiT-oX1EaI0jGibowozLniZRCT
+Packaged builds and binaries are available from the project owner.
 
 - `younis-ai-llm.zip`: the server build with the local model
 - `younis-ai-mobile.zip`: the mobile build
