@@ -1,113 +1,88 @@
-# يونس AI / Younis AI
+<div dir="rtl">
 
-![screenshot](docs/screenshot.png)
+# يونس AI
+
+</div>
+
+# Younis AI
+
+> **مساعد عربي لمتلازمة داون: بوتات موضوعية بمصادر، وسجل حالات.**
+>
+> An Arabic assistant for Down syndrome: topic bots with sources, and a case registry.
+
+<div dir="rtl">
+
+## عن المشروع
+
+واجهة عربية (ويب وموبايل) لمساعد ذكي حول متلازمة داون: ١١ بوتًا موضوعيًا (ماسجوتوفا، التدخل المبكر، العلاج المائي الحسي، الوراثة، القلب، الغدة الدرقية، البلع، النطق، بحث) مع إجابات من مصادر متعددة ومراجع، وأدلة تمارين منزلية مصوّرة، وسجل حالات على غرار DS-Connect بحساب ودخول واستبيانات وإحصاءات وخصوصية (أكواد مجهولة بدون اسم أو هاتف). موجّه لأسر الأطفال وذويهم وللمختصين.
+
+</div>
+
+## About
+
+An Arabic web and mobile interface for an assistant about Down syndrome: 11 topic bots (Masgutova, early intervention, aquatic sensory therapy, genetics, heart, thyroid, swallowing, speech, search) answering from multiple cited sources, illustrated home-exercise guides, and a DS-Connect-style case registry with accounts, surveys, statistics and privacy (anonymous case codes with no name or phone). For families and specialists.
+
+<div dir="rtl">
+
+## لقطات من التطبيق
+
+</div>
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/01-home.png" width="440" alt="Home and bots"><br><sub>الصفحة الرئيسية والبوتات · Home and bots</sub></td><td align="center"><img src="docs/screenshots/02-registry.png" width="440" alt="Case registry"><br><sub>سجل الحالات · Case registry</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/03-stats.png" width="440" alt="Statistics"><br><sub>الإحصاءات · Statistics</sub></td><td align="center"><img src="docs/screenshots/04-mobile.png" width="440" alt="Mobile view"><br><sub>على الموبايل · Mobile view</sub></td></tr>
+</table>
+
+<div dir="rtl">
+
+## المزايا
+
+- ١١ بوتًا موضوعيًا بإجابات ومراجع
+- أدلة تمارين منزلية مصوّرة
+- سجل حالات بحساب ودخول واستبيانات وإحصاءات
+- خصوصية: أكواد حالات مجهولة بدون اسم أو هاتف
+- نسخ متعددة: ويب، موبايل، أوفلاين، ووردبريس، ومحرك LLM
+- تنبيه دائم أن الإجابات ليست استشارة طبية
+
+</div>
+
+## Features
+
+- 11 topic bots with cited answers
+- Illustrated home-exercise guides
+- Case registry with accounts, surveys and statistics
+- Privacy: anonymous case codes with no name or phone
+- Several builds: web, mobile, offline, WordPress, and an LLM service
+- A standing notice that answers are not medical advice
+
+<div dir="rtl">
+
+## التشغيل
+
+</div>
+
+```bash
+# واجهة الويب
+cd llm && PORT=3000 node server/server.js
+# ثم افتح http://localhost:3000
+```
+
+<div dir="rtl">
+
+نسخة الأوفلاين في `offline/` تفتح كملف واحد بدون سيرفر.
+
+</div>
+
+The offline build in `offline/` opens as a single file with no server.
+
+## Tech stack
+
+Node.js, SQLite, HTML/CSS/JavaScript, Android WebView builds
 
 ---
 
-## العربية
+<div dir="rtl">
 
-### ما هو المشروع
+الملفات التنفيذية الجاهزة (APK / HTML مبني / ZIP) تُطلب من صاحب المشروع.
 
-مساعد عربي ذكي لأسرة طفل متلازمة داون: بوتات متخصصة لكل موضوع (القلب، الوراثة، العلاج الحسي المائي، التدخل المبكر، ماسجوتوفا، التغذية، الأسنان، التخاطب، البلع، الغدة الدرقية، وغيرها)، مع بحث في المواضيع، وسجل حالات، ولوحة تحكم.
-
-الصورة اللي فوق من التشغيل الفعلي: الصفحة الرئيسية بالبوتات المتخصصة وبحث في كل المواضيع، وتحت تنبيه إن النتائج استرشادية مش بديل عن الطبيب.
-
-### اللي في المستودع
-
-- `llm/`: نسخة السيرفر والواجهة مع نموذج لغوي محلي اختياري (`llm/server/server.js`، `llm/public/`، بيانات في `llm/data/younis.db`).
-- `mobile/`: نسخة الموبايل بسيرفرها وواجهتها.
-- `llm/docs/`: دليل النموذج اللغوي.
-
-### اللي بيعمل
-
-- شبكة بوتات متخصصة، كل بوت بيدخل محادثة في موضوعه.
-- بحث في كل المواضيع، ونتائجه استرشادية مع تنبيه واضح إنها مش نصيحة طبية.
-- سجل حالات ولوحة تحكم من التبويبات السفلية.
-- عربي افتراضي، وقاعدة بيانات SQLite محلية.
-
-### التشغيل
-
-```bash
-cd llm
-node server/server.js            # ثم افتح http://localhost:3000
-PORT=3001 node server/server.js
-```
-
-المتطلب: Node.js 18 أو أحدث. قاعدة البيانات بتتعمل تلقائيًا في `llm/data/younis.db`.
-
-### اللي اتجرّب واللي ما اتجرّبش
-
-اتجرّب هنا في 12 ديسمبر 2026 على Node 22.24 لينكس:
-
-- تشغيل `node server/server.js` من مجلد `llm` على بورت 3001، وقاعدة البيانات اتعملت، والصفحة الرئيسية ظهرت بالبوتات. الصورة فوق من الجلسة دي.
-
-ما اتجرّبش:
-
-- مافيش موديل لغوي محلي ولا مفتاح مزود في بيئة التشغيل، فما اتجربتش إجابة من موديل. الردود دي محتاجة نموذج شغال.
-- نسخة الموبايل ونسخة ووردبريس ما اتشغّلوش هنا.
-- سجل الحالات ما اتملاش ولا اتصدّر.
-- المحتوى الطبي محتاج مراجعة مختص قبل أي استخدام حقيقي، وده مكتوب جوه التطبيق نفسه.
-
-### الملفات الجاهزة على Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `younis-ai-llm.zip` نسخة السيرفر مع النموذج المحلي
-- `younis-ai-mobile.zip` نسخة الموبايل
-- `younis-ai-wordpress.zip` نسخة ووردبريس
-- `younis-ai-offline-source.zip` نسخة أوفلاين
-
----
-
-## English
-
-### What this is
-
-An Arabic assistant for families of a child with Down syndrome: specialised bots per topic (heart, genetics, aquatic sensory therapy, early intervention, Masgutova, nutrition, teeth, speech, swallowing, thyroid and more), topic search, a case registry, and a control panel.
-
-The image above is a real run: the home page with the specialised bots and the search box, with the notice underneath that answers are guidance and not a substitute for a doctor.
-
-### What is in the repository
-
-- `llm/`: the server and interface build with an optional local language model (`llm/server/server.js`, `llm/public/`, data in `llm/data/younis.db`).
-- `mobile/`: the mobile build with its own server and interface.
-- `llm/docs/`: the language model guide.
-
-### What works
-
-- A grid of specialised bots, each opening a conversation on its topic.
-- Search across all topics, with results labelled as guidance and an explicit notice that this is not medical advice.
-- A case registry and a control panel from the bottom tabs.
-- Arabic by default, with a local SQLite database.
-
-### How to run
-
-```bash
-cd llm
-node server/server.js            # then open http://localhost:3000
-PORT=3001 node server/server.js
-```
-
-Requirement: Node.js 18 or newer. The database is created automatically at `llm/data/younis.db`.
-
-### What was tested and what was not
-
-Tested here on December 12, 2026, on Node 22.24 on Linux:
-
-- Ran `node server/server.js` from the `llm` folder on port 3001, the database was created, and the home page with the bots rendered. The image above is that session.
-
-Not tested:
-
-- There is no local language model and no provider key in this environment, so no model answer was produced. The answers need a running model.
-- The mobile build and the WordPress build were not run here.
-- The case registry was not filled in or exported.
-- The medical content needs specialist review before any real use, and the app itself says so.
-
-### Files on Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `younis-ai-llm.zip`: the server build with the local model
-- `younis-ai-mobile.zip`: the mobile build
-- `younis-ai-wordpress.zip`: the WordPress build
-- `younis-ai-offline-source.zip`: the offline build
+</div>
