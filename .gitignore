@@ -1,0 +1,5 @@
+llm/data/
+mobile/data/
+*.db
+*.db-wal
+*.db-shm
